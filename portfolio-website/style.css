@@ -491,3 +491,228 @@ body::after {
     color: #172D50;
     text-shadow: none;
 }
+
+/* =================================
+   CTRLPIXEL — COLORFUL Y2K
+================================= */
+
+:root {
+    --bg: #251832;
+    --surface: #392447;
+    --neon: #A477FF;
+    --cyan: #54D9FF;
+    --accent: #FF65B5;
+    --text: #F5EFFF;
+    --muted: #D0BDE3;
+}
+
+/* BACKGROUND */
+
+body {
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(164, 119, 255, 0.22),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 10% 85%,
+            rgba(255, 101, 181, 0.15),
+            transparent 30%
+        ),
+        #251832;
+
+    color: var(--text);
+}
+
+/* HEADER */
+
+.site-header {
+    border-bottom: 1px solid #68468B;
+}
+
+.logo {
+    color: #FF65B5;
+    text-shadow: 0 0 14px rgba(255, 101, 181, 0.5);
+}
+
+.logo span {
+    color: #54D9FF;
+}
+
+nav a {
+    color: #D0BDE3;
+}
+
+nav a:hover {
+    color: #54D9FF;
+}
+
+.status {
+    color: #FFEB59;
+}
+
+/* HERO */
+
+.eyebrow {
+    color: #54D9FF;
+    text-shadow: 0 0 12px rgba(84, 217, 255, 0.5);
+}
+
+/* MAIN RETRO WINDOW */
+
+.hero-window {
+    background: #E9DDFB;
+    border: 2px solid #A477FF;
+
+    box-shadow:
+        8px 8px 0 #FF65B5,
+        0 0 30px rgba(164, 119, 255, 0.25);
+
+    color: #251832;
+}
+
+/* WINDOW TITLE BAR */
+
+.window-titlebar {
+    background: linear-gradient(
+        100deg,
+        #FF65B5,
+        #B77AFF,
+        #54D9FF
+    );
+
+    color: #251832;
+    border-bottom: 2px solid #A477FF;
+}
+
+.window-controls span {
+    background: #FFEB59;
+    border: 1px solid #68468B;
+    color: #251832;
+}
+
+/* WINDOW CONTENT */
+
+.window-content {
+    background: #E9DDFB;
+}
+
+.window-label {
+    color: #8653C5;
+}
+
+.window-content h1 {
+    color: #251832;
+    text-shadow: none;
+}
+
+.window-content h1 .error-code {
+    color: #287FC0;
+}
+
+.window-content h1 .error-main {
+    color: #35204B;
+    text-shadow: none;
+}
+
+.window-signature {
+    color: #68468B;
+    border-top: 1px solid #B99AD9;
+}
+
+/* BUTTON */
+
+.hero-link {
+    background: #FF65B5;
+    color: #251832;
+    border: 1px solid #FF9BCF;
+
+    box-shadow: 4px 4px 0 #A477FF;
+}
+
+.hero-link:hover {
+    background: #FFEB59;
+    box-shadow: 4px 4px 0 #54D9FF;
+}
+
+/* DIGITAL PANEL */
+
+.hero-panel {
+    background: linear-gradient(
+        145deg,
+        #45265E,
+        #302044
+    );
+
+    border: 2px solid #A477FF;
+
+    box-shadow:
+        0 0 20px rgba(164, 119, 255, 0.2),
+        5px 5px 0 rgba(255, 101, 181, 0.7);
+}
+
+.panel-top,
+.panel-footer {
+    color: #D0BDE3;
+}
+
+.panel-indicator {
+    color: #FFEB59;
+}
+
+.panel-content p {
+    color: #54D9FF;
+}
+
+.panel-content h3 {
+    color: #FF65B5;
+    text-shadow: 0 0 15px rgba(255, 101, 181, 0.4);
+}
+
+.panel-line {
+    background: linear-gradient(
+        to right,
+        #FF65B5,
+        #A477FF,
+        #54D9FF
+    );
+}
+
+.panel-footer {
+    border-top: 1px solid #68468B;
+}
+
+/* CONTENT SECTIONS */
+
+main section:not(.hero) {
+    border-top: 1px solid #68468B;
+}
+
+main section h2 {
+    color: #54D9FF;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #68468B;
+    color: #D0BDE3;
+}
+
+/* COLORFUL DIGITAL DETAILS */
+
+.hero::before {
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255, 101, 181, 0.9) 1px,
+            transparent 1.5px
+        );
+    opacity: 0.3;
+}
+
+body::after {
+    box-shadow:
+        inset 0 0 100px rgba(164, 119, 255, 0.13);
+}
