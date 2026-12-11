@@ -1,129 +1,159 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-    <title>ctrlpixie | Python Developer</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bca9eb">
+  <title>PixieDot | Independent Digital Product Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js" defer></script>
+  <script src="game.js" defer></script>
 </head>
-
 <body>
+<main class="desktop" id="desktop">
+  <header class="desktop-header">
+    <a class="logo" href="#desktop" aria-label="PixieDot home">PixieDot<span>_</span></a>
+    <div class="header-actions">
+      <button class="music-launch" id="music-launch" type="button" aria-label="Open PixieDot mixtape">
+        <span class="cassette-mini" aria-hidden="true"><i></i><i></i></span>
+        <span>PLAY TAPE</span>
+      </button>
+      <div class="desktop-status"><span class="status-dot"></span><span>SYSTEM ONLINE</span></div>
+    </div>
+  </header>
 
-    <header class="site-header">
+  <!-- Original decorative artwork: waves, checkerboard, zigzags, flowers, smileys and DEAD ZONE stamp. -->
+  <div class="pattern-layer" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="none">
+      <defs>
+        <pattern id="mini-check" width="24" height="24" patternUnits="userSpaceOnUse">
+          <rect width="12" height="12" fill="#fff"/><rect x="12" y="12" width="12" height="12" fill="#fff"/>
+          <rect x="12" width="12" height="12" fill="#8b6fc5"/><rect y="12" width="12" height="12" fill="#8b6fc5"/>
+        </pattern>
+        <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#735aa8" opacity=".55"/></pattern>
+      </defs>
+      <path d="M-30 170 C80 80 150 260 260 170 S440 80 550 170" class="wave wave-pink"/>
+      <path d="M-30 190 C80 100 150 280 260 190 S440 100 550 190" class="wave wave-blue"/>
+      <path d="M1070 120 q55 -70 110 0 t110 0 t110 0 t110 0" class="wave wave-violet"/>
+      <path d="M1070 145 q55 -70 110 0 t110 0 t110 0 t110 0" class="wave wave-pink"/>
+      <path d="M80 690 l24 -26 24 26 24 -26 24 26 24 -26 24 26 24 -26 24 26" class="zigzag"/>
+      <path d="M1260 720 l22 -25 22 25 22 -25 22 25 22 -25 22 25 22 -25 22 25" class="zigzag zigzag-blue"/>
+      <rect x="1350" y="255" width="120" height="120" rx="4" fill="url(#mini-check)" opacity=".72" transform="rotate(7 1410 315)"/>
+      <rect x="80" y="360" width="110" height="110" fill="url(#dots)" opacity=".65"/>
+      <g class="flower flower-one" transform="translate(270 790)">
+        <ellipse cy="-27" rx="14" ry="25"/><ellipse cy="-27" rx="14" ry="25" transform="rotate(60)"/><ellipse cy="-27" rx="14" ry="25" transform="rotate(120)"/><ellipse cy="-27" rx="14" ry="25" transform="rotate(180)"/><ellipse cy="-27" rx="14" ry="25" transform="rotate(240)"/><ellipse cy="-27" rx="14" ry="25" transform="rotate(300)"/><circle r="13" class="flower-core"/>
+      </g>
+      <g class="flower flower-two" transform="translate(1460 560) scale(.7)">
+        <ellipse cy="-27" rx="14" ry="25"/><ellipse cy="-27" rx="14" ry="25" transform="rotate(60)"/><ellipse cy="-27" rx="14" ry="25" transform="rotate(120)"/><ellipse cy="-27" rx="14" ry="25" transform="rotate(180)"/><ellipse cy="-27" rx="14" ry="25" transform="rotate(240)"/><ellipse cy="-27" rx="14" ry="25" transform="rotate(300)"/><circle r="13" class="flower-core"/>
+      </g>
+      <g class="smiley smiley-one" transform="translate(1210 850)"><circle r="32"/><circle cx="-10" cy="-7" r="4"/><circle cx="10" cy="-7" r="4"/><path d="M-14 8 Q0 24 14 8"/></g>
+      <g class="smiley smiley-two" transform="translate(550 880) scale(.65)"><circle r="32"/><circle cx="-10" cy="-7" r="4"/><circle cx="10" cy="-7" r="4"/><path d="M-14 8 Q0 24 14 8"/></g>
+      <g class="dead-zone" transform="translate(1370 900) rotate(-8)"><rect x="-95" y="-24" width="190" height="48" rx="3"/><text text-anchor="middle" y="7">DEAD ZONE</text></g>
+    </svg>
+  </div>
 
-        <a href="#" class="logo">
-            <span class="logo-word">ctrlpixie<span>_</span></span>
-            <small class="logo-tagline">stay curious. build things.</small>
-        </a>
+  <!-- Desktop shortcuts live in their own movable Windows-style window. -->
+  <section class="window icons-window" id="icons-window" aria-label="Desktop icons">
+    <div class="window-titlebar"><span>DESKTOP</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div>
+    <div class="window-content icons-content">
+      <nav class="desktop-icons" aria-label="Applications">
+        <button class="desktop-icon" data-open="computer-window" aria-label="Open Content Summary">
+          <img class="pixel-icon" src="assets/icon-computer.png" alt="">
+          <span>Content Summary</span>
+        </button>
+        <button class="desktop-icon" data-open="network-window" aria-label="Open Network Neighborhood">
+          <img class="pixel-icon" src="assets/icon-cat.png" alt="">
+          <span>Network Neighborhood</span>
+        </button>
+        <button class="desktop-icon" data-open="products-window" aria-label="Open Production">
+          <img class="pixel-icon" src="assets/icon-floppy.png" alt="">
+          <span>Production</span>
+        </button>
+        <button class="desktop-icon" data-open="inbox-window" aria-label="Open Contact Me">
+          <img class="pixel-icon" src="assets/icon-heart.png" alt="">
+          <span>Contact Me</span>
+        </button>
+        <button class="desktop-icon" data-open="internet-window" aria-label="Open Internet">
+          <img class="pixel-icon" src="assets/icon-planet.png" alt="">
+          <span>Internet</span>
+        </button>
+        <button class="desktop-icon" data-open="games-window" aria-label="Open My Games">
+          <img class="pixel-icon" src="assets/icon-controller.png" alt="">
+          <span>My Games</span>
+        </button>
+      </nav>
+      <div class="icon-footer"><span>6 OBJECTS</span><span>PIXIEDOT DESKTOP</span></div>
+    </div>
+  </section>
 
-        <nav>
-            <a href="#about">ABOUT</a>
-            <a href="#projects">PROJECTS</a>
-            <a href="#contact">CONTACT</a>
-        </nav>
+  <section class="window welcome-window" id="welcome-window">
+    <div class="window-titlebar"><span>PIXIEDOT.EXE</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div>
+    <div class="window-content welcome-content">
+      <span class="welcome-sticker">HELLO, YOU!</span>
+      <p class="window-label">SYSTEM MESSAGE // 001</p>
+      <h1><span class="error-code">ERROR 404:</span><span>ORDINARY</span><span>NOT FOUND.</span></h1>
+      <p class="welcome-subtitle">A curious little corner of the internet.</p>
+      <p class="window-signature">stay curious. build things.</p>
+      <span class="welcome-bits">0101 0010 1101 0101</span>
+    </div>
+  </section>
 
-        <span class="status">● AVAILABLE FOR WORK</span>
+  <section class="window status-window" id="status-window">
+    <div class="window-titlebar"><span>SYS.STATUS</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div>
+    <div class="window-content status-content">
+      <div class="status-line"><span>SYSTEM</span><strong>ACTIVE ●</strong></div>
+      <div class="status-display"><span>CREATIVE MODE</span><b>ON!</b><div class="status-bar"><i></i></div><span>BUILDING SOMETHING DIFFERENT.</span></div>
+      <div class="status-footer"><span>PIXIEDOT.EXE</span><span>v.2026</span></div>
+    </div>
+  </section>
 
-    </header>
+  <!-- Future product windows are deliberately visible as part of the desktop. -->
+  <section class="window construction-window" id="audit-window">
+    <div class="window-titlebar"><span>DIGITAL_AUDIT.EXE</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div>
+    <div class="window-content construction-content"><div class="construction-art" aria-hidden="true"><svg viewBox="0 0 220 112"><path d="M9 96h202" stroke="#514b57" stroke-width="5"/><path d="M15 88h68l10 8H8z" fill="#d5a82c" stroke="#514b57" stroke-width="3"/><path d="M29 85V54h51v31z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M38 54V34h30l12 20z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M44 38h20v12H44z" fill="#a9d8e8" stroke="#514b57" stroke-width="2"/><path d="M80 60l39-31 8 8-34 34" fill="none" stroke="#d5a82c" stroke-width="10"/><path d="M119 31l22 10-11 15-17-8z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M139 48l25 24-10 8-25-24" fill="none" stroke="#d5a82c" stroke-width="9"/><path d="M155 74l24 0-5 14h-24z" fill="#d5a82c" stroke="#514b57" stroke-width="3"/><circle cx="34" cy="88" r="10" fill="#55515a" stroke="#292633" stroke-width="3"/><circle cx="69" cy="88" r="10" fill="#55515a" stroke="#292633" stroke-width="3"/><path d="M12 15h194" stroke="#d5a82c" stroke-width="4" stroke-dasharray="9 7"/></svg></div><h2>UNDER CONSTRUCTION</h2><p>INDEPENDENT DIGITAL AUDIT</p><div class="construction-progress"><i></i></div><small>COMING WHEN IT'S READY.</small></div>
+  </section>
+  <section class="window construction-window" id="math-window">
+    <div class="window-titlebar"><span>MATH_MODEL.EXE</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div>
+    <div class="window-content construction-content"><div class="construction-art" aria-hidden="true"><svg viewBox="0 0 220 112"><path d="M9 96h202" stroke="#514b57" stroke-width="5"/><path d="M15 88h68l10 8H8z" fill="#d5a82c" stroke="#514b57" stroke-width="3"/><path d="M29 85V54h51v31z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M38 54V34h30l12 20z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M44 38h20v12H44z" fill="#a9d8e8" stroke="#514b57" stroke-width="2"/><path d="M80 60l39-31 8 8-34 34" fill="none" stroke="#d5a82c" stroke-width="10"/><path d="M119 31l22 10-11 15-17-8z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M139 48l25 24-10 8-25-24" fill="none" stroke="#d5a82c" stroke-width="9"/><path d="M155 74l24 0-5 14h-24z" fill="#d5a82c" stroke="#514b57" stroke-width="3"/><circle cx="34" cy="88" r="10" fill="#55515a" stroke="#292633" stroke-width="3"/><circle cx="69" cy="88" r="10" fill="#55515a" stroke="#292633" stroke-width="3"/><path d="M12 15h194" stroke="#d5a82c" stroke-width="4" stroke-dasharray="9 7"/></svg></div><h2>UNDER CONSTRUCTION</h2><p>MATHEMATICAL MODEL VERIFICATION</p><div class="construction-progress"><i></i></div><small>COMING WHEN IT'S READY.</small></div>
+  </section>
+  <section class="window construction-window" id="privacy-window">
+    <div class="window-titlebar"><span>PRIVACY_TOOL.EXE</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div>
+    <div class="window-content construction-content"><div class="construction-art" aria-hidden="true"><svg viewBox="0 0 220 112"><path d="M9 96h202" stroke="#514b57" stroke-width="5"/><path d="M15 88h68l10 8H8z" fill="#d5a82c" stroke="#514b57" stroke-width="3"/><path d="M29 85V54h51v31z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M38 54V34h30l12 20z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M44 38h20v12H44z" fill="#a9d8e8" stroke="#514b57" stroke-width="2"/><path d="M80 60l39-31 8 8-34 34" fill="none" stroke="#d5a82c" stroke-width="10"/><path d="M119 31l22 10-11 15-17-8z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M139 48l25 24-10 8-25-24" fill="none" stroke="#d5a82c" stroke-width="9"/><path d="M155 74l24 0-5 14h-24z" fill="#d5a82c" stroke="#514b57" stroke-width="3"/><circle cx="34" cy="88" r="10" fill="#55515a" stroke="#292633" stroke-width="3"/><circle cx="69" cy="88" r="10" fill="#55515a" stroke="#292633" stroke-width="3"/><path d="M12 15h194" stroke="#d5a82c" stroke-width="4" stroke-dasharray="9 7"/></svg></div><h2>UNDER CONSTRUCTION</h2><p>PRIVACY & DATA CONTROL</p><div class="construction-progress"><i></i></div><small>COMING WHEN IT'S READY.</small></div>
+  </section>
+  <section class="window construction-window" id="lab-window">
+    <div class="window-titlebar"><span>PIXIE_LAB.EXE</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div>
+    <div class="window-content construction-content"><div class="construction-art" aria-hidden="true"><svg viewBox="0 0 220 112"><path d="M9 96h202" stroke="#514b57" stroke-width="5"/><path d="M15 88h68l10 8H8z" fill="#d5a82c" stroke="#514b57" stroke-width="3"/><path d="M29 85V54h51v31z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M38 54V34h30l12 20z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M44 38h20v12H44z" fill="#a9d8e8" stroke="#514b57" stroke-width="2"/><path d="M80 60l39-31 8 8-34 34" fill="none" stroke="#d5a82c" stroke-width="10"/><path d="M119 31l22 10-11 15-17-8z" fill="#f3c83c" stroke="#514b57" stroke-width="3"/><path d="M139 48l25 24-10 8-25-24" fill="none" stroke="#d5a82c" stroke-width="9"/><path d="M155 74l24 0-5 14h-24z" fill="#d5a82c" stroke="#514b57" stroke-width="3"/><circle cx="34" cy="88" r="10" fill="#55515a" stroke="#292633" stroke-width="3"/><circle cx="69" cy="88" r="10" fill="#55515a" stroke="#292633" stroke-width="3"/><path d="M12 15h194" stroke="#d5a82c" stroke-width="4" stroke-dasharray="9 7"/></svg></div><h2>UNDER CONSTRUCTION</h2><p>EXPERIMENTAL PRODUCT LAB</p><div class="construction-progress"><i></i></div><small>COMING WHEN IT'S READY.</small></div>
+  </section>
 
-    <main>
+  <section class="window music-window" id="music-window" hidden>
+    <div class="window-titlebar"><span>PIXIEDOT MIXTAPE.EXE</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div>
+    <div class="window-content music-content">
+      <p class="window-label">A LITTLE SOUNDTRACK FOR YOUR VISIT</p>
+      <div class="cassette-deck"><div class="cassette-label"><b>PIXIEDOT MIXTAPE</b><span>SIDE A • STEREO</span></div><div class="cassette-reel-window"><i></i><i></i><span>PD-01</span></div><div class="cassette-tape-line"></div><button id="cassette-play" class="cassette-play" type="button">▶ PLAY SPOTIFY</button></div>
+      <p class="cassette-help">PRESS PLAY TO LOAD THE MIXTAPE.</p>
+      <div id="spotify-embed-wrap" hidden><iframe title="PixieDot Spotify playlist" src="https://open.spotify.com/embed/playlist/37i0dQZF1E8L4a9rhvw?utm_source=generator&theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><a class="spotify-open" href="https://open.spotify.com/playlist/37i0dQZF1E8L4a9rhvw" target="_blank" rel="noopener noreferrer">OPEN IN SPOTIFY ↗</a></div>
+    </div>
+  </section>
 
-        <section class="hero">
+  <!-- The six original desktop destinations. -->
+  <section class="window category-window" id="computer-window" hidden><div class="window-titlebar"><span>CONTENT SUMMARY</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div><div class="window-content category-content"><p class="window-label">ABOUT THIS DIGITAL WORKSPACE</p><h2>CONTENT SUMMARY</h2><p>A SUMMARY OF MY WORK AND PRODUCTS.</p><div class="category-decoration">✦ 0101 ✿ 0010 ✦</div></div></section>
+  <section class="window category-window" id="network-window" hidden><div class="window-titlebar"><span>NETWORK NEIGHBORHOOD</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div><div class="window-content category-content"><p class="window-label">COMMUNITY & FEEDBACK</p><h2>NETWORK NEIGHBORHOOD</h2><p>VISITOR RATINGS AND FEEDBACK WILL LIVE HERE.</p><div class="category-decoration">◈ ☺ ◈</div></div></section>
+  <section class="window category-window" id="products-window" hidden><div class="window-titlebar"><span>PRODUCTION</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div><div class="window-content category-content"><p class="window-label">APPLICATIONS & PRODUCTS</p><h2>PRODUCTION</h2><p>APPLICATIONS AND PRODUCT OFFERINGS.</p><div class="product-launchers"><button data-open="audit-window">DIGITAL AUDIT</button><button data-open="math-window">MATH MODEL</button><button data-open="privacy-window">PRIVACY TOOL</button><button data-open="lab-window">PIXIE LAB</button></div></div></section>
+  <section class="window category-window" id="inbox-window" hidden><div class="window-titlebar"><span>CONTACT ME</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div><div class="window-content category-content"><p class="window-label">GET IN TOUCH</p><h2>CONTACT ME</h2><p>OPEN YOUR DEFAULT EMAIL APP TO SEND A MESSAGE.</p><p class="contact-note">The mail link is waiting for the contact address.</p><div class="category-decoration">✉ ♡ ✉</div></div></section>
+  <section class="window category-window" id="internet-window" hidden><div class="window-titlebar"><span>INTERNET</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div><div class="window-content category-content"><p class="window-label">WORLD WIDE WEB</p><h2>INTERNET</h2><p>LINKS AND PLACES AROUND THE WEB.</p><p class="contact-note">New destinations will appear here as they are added.</p><div class="category-decoration">◎ ✦ ◎</div></div></section>
+  <section class="window category-window games-window" id="games-window" hidden><div class="window-titlebar"><span>MY GAMES</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div><div class="window-content category-content"><p class="window-label">ORIGINAL GAMES</p><h2>MY GAMES</h2><p>GAMES CREATED AS PART OF PIXIEDOT.</p><div class="game-launch-card"><b>GOONERMAN</b><span>PIXIEDOT ARCADE</span><button id="launch-goonerman" type="button">OPEN GAME</button></div></div></section>
 
-            <p class="eyebrow">PYTHON DEVELOPER // CREATIVE THINKER</p>
+  <section class="window game-window" id="goonerman-window" hidden><div class="window-titlebar"><span>GOONERMAN.EXE</span><div class="window-controls"><button class="minimize" aria-label="Minimize">_</button><button class="maximize" aria-label="Maximize">□</button><button class="close" aria-label="Close">×</button></div></div><div class="window-content game-content"><iframe title="Goonerman game" src="goonerman.html" loading="lazy"></iframe></div></section>
 
-            <div class="hero-window">
-
-                <div class="window-titlebar">
-
-                    <span>CTRLPIXIE.EXE</span>
-
-                    <div class="window-controls">
-                        <span>_</span>
-                        <span>□</span>
-                        <span>×</span>
-                    </div>
-
-                </div>
-
-                <div class="window-content">
-
-                    <p class="window-label">SYSTEM MESSAGE // 001</p>
-
-                    <h1>
-                        <span class="error-code">ERROR 404:</span>
-                        <span class="error-main">ORDINARY</span>
-                        <span class="error-main">NOT FOUND.</span>
-                    </h1>
-
-                    <p class="window-signature">
-                        WELCOME TO THE UNEXPECTED.
-                    </p>
-
-                </div>
-
-            </div>
-
-            <p class="hero-description">
-                Building digital experiences through code,
-                data and unconventional ideas.
-            </p>
-
-            <a href="#projects" class="hero-link">
-                EXPLORE MY WORK ↘
-            </a>
-
-            <div class="hero-panel">
-
-                <div class="panel-top">
-                    <span>SYS.STATUS</span>
-                    <span class="panel-indicator">● ACTIVE</span>
-                </div>
-
-                <div class="panel-content">
-                    <p>CREATIVE MODE</p>
-                    <h3>ON</h3>
-                    <div class="panel-line"></div>
-                    <p>BUILDING SOMETHING DIFFERENT.</p>
-                </div>
-
-                <div class="panel-footer">
-                    <span>CTRLPIXIE.EXE</span>
-                    <span>v.2026</span>
-                </div>
-
-            </div>
-
-        </section>
-
-        <section id="about">
-            <h2>01 // ABOUT</h2>
-        </section>
-
-        <section id="projects">
-            <h2>02 // PROJECTS</h2>
-        </section>
-
-        <section id="contact">
-            <h2>03 // CONTACT</h2>
-        </section>
-
-    </main>
-    
-    <footer>
-        <p>© 2026 CTRLPIXIE</p>
-        <p class="footer-tagline">stay curious. build things.</p>
-    </footer>
-
+  <div class="desktop-signature" aria-hidden="true">stay curious. build things.</div>
+  <footer class="taskbar">
+    <button class="start-button" id="start-button" type="button"><span>✿</span> PIXIEDOT</button>
+    <div class="taskbar-apps" id="taskbar-apps" aria-label="Open windows"></div>
+    <div class="taskbar-clock"><span>PIXIE SYSTEM</span><span>ONLINE ●</span></div>
+  </footer>
+</main>
 </body>
-
 </html>

@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Supabase and environment secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Backups
+*.backup
+*.before-fixes
+backup-before-new-design/
+portfolio-website-backup*/
+**/backup-before-new-design/
+
+# Archives
+*.zip
