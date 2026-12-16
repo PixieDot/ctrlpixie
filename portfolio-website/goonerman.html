@@ -15,20 +15,150 @@ canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;image
 .hud-note{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#d9bce9}.soft{position:absolute;right:8px;top:8px;width:116px;padding:7px 6px 8px;border:2px solid #f46cd6;background:#170c25f2;text-align:center;font-size:10px;z-index:2;box-shadow:4px 4px 0 #07040d}.soft strong{display:block;color:#ff8de2;font:9px 'Press Start 2P';margin:4px 0}.soft-portrait{display:block;width:76px;height:76px;margin:2px auto 4px;image-rendering:pixelated;filter:contrast(1.12)}.live-feed{position:absolute;left:9px;bottom:9px;width:185px;max-width:34%;padding:7px 9px;border:2px solid #ff5ec8;background:#10091feF;color:#ffe9fa;font:10px 'Share Tech Mono',monospace;z-index:2;box-shadow:3px 3px 0 #0008}.live-feed b{display:block;margin-bottom:4px;color:#ffe64b;font:8px 'Press Start 2P';letter-spacing:.3px}.live-feed span{display:block;line-height:1.35;min-height:26px}.soft-bubble{position:absolute;right:132px;top:10px;max-width:210px;padding:7px 9px;border:2px solid var(--yellow);background:#fff0bd;color:#27152e;font:bold 11px 'Share Tech Mono',monospace;line-height:1.35;box-shadow:3px 3px 0 #0008;z-index:3}.soft-bubble:after{content:'';position:absolute;right:-8px;top:14px;width:12px;height:12px;background:#fff0bd;border-right:2px solid var(--yellow);border-top:2px solid var(--yellow);transform:rotate(45deg)}.soft-bubble.alert{background:#ffb5d7;color:#4b092f;border-color:#ff4c9e;animation:pop .18s steps(2) 2}@keyframes pop{50%{transform:translateY(-3px)}}.soft-label{color:#ffe58a;font-size:9px;margin-top:4px}.soft-whistle{font-size:15px;color:#ffe58a;letter-spacing:2px}
 .overlay[hidden]{display:none!important}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#080510dd;z-index:5;padding:16px;text-align:center}.box{max-width:390px;border:3px solid var(--pink);background:#160c24;padding:20px;box-shadow:7px 7px 0 #5c1670}.box h2{font:clamp(14px,3vw,20px) 'Press Start 2P';color:var(--yellow);line-height:1.7}.box p{line-height:1.5}.box button,.controls button{font:11px 'Press Start 2P';color:#12091a;background:var(--yellow);border:0;padding:12px 14px;box-shadow:3px 3px 0 var(--pink);cursor:pointer}.controls{display:flex;gap:7px;justify-content:center;align-items:center}.controls button{padding:9px 13px;min-width:42px}.controls span{font-size:11px;color:#d8b8e9}
 @media(max-width:520px){.game{padding:5px}.stats{gap:7px;font-size:11px}.soft{width:88px;padding:4px}.soft-portrait{width:58px;height:58px}.soft-bubble{right:96px;max-width:145px;font-size:9px}.live-feed{left:5px;bottom:5px;width:145px;font-size:9px}.live-feed b{font-size:7px}.hud-note{font-size:10px}}
+
+/* DISCLAIMER — RESPONSIVE LAYOUT */
+.overlay {
+  overflow-y: auto;
+  align-items: center;
+}
+.overlay .box {
+  width: min(100%, 390px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: clamp(10px, 2vw, 16px);
+}
+#disclaimer .box h2 {
+  font-size: clamp(11px, 1.8vw, 16px);
+  line-height: 1.4;
+  margin: .55em 0;
+}
+#disclaimer .box p {
+  font-size: clamp(12px, 1.7vw, 14px);
+  line-height: 1.3;
+  margin: .55em 0;
+}
+#disclaimer .box button {
+  max-width: 100%;
+  white-space: normal;
+  font-size: clamp(8px, 1.2vw, 10px);
+  line-height: 1.5;
+  padding: 10px 8px;
+}
+
+
+/* Detective Soft PNG: crop the upper part for the corner portrait. */
+.soft-portrait{object-fit:cover;object-position:50% 9%;image-rendering:pixelated}
+
+/* Detective Soft sprite sizing */
+.soft-portrait {
+  width: 76px;
+  height: 105px;
+  object-fit: contain;
+  object-position: center;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 520px) {
+  .soft-portrait {
+    width: 58px;
+    height: 80px;
+  }
+}
+
+
+/* Detective Soft: compact panel, larger portrait */
+.soft {
+  width: 104px;
+  padding: 3px;
+}
+.soft-portrait {
+  width: 94px;
+  height: 116px;
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto 2px;
+}
+.soft strong { font-size: 8px; margin: 2px 0; }
+.soft-label { font-size: 8px; margin-top: 2px; }
+@media (max-width: 520px) {
+  .soft { width: 84px; padding: 3px 2px; }
+  .soft-portrait { width: 76px; height: 94px; }
+  .soft-bubble { right: 92px; }
+}
+
+
+/* LOGO FIX: prevent oversized logo images */
+.brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+}
+.brand img {
+  width: 34px !important;
+  height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  object-fit: contain !important;
+  flex: 0 0 34px !important;
+}
+.pixiedot-presents {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+.pixiedot-presents img {
+  width: 48px !important;
+  height: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  object-fit: contain !important;
+  flex: 0 0 48px !important;
+}
+.game-credit {
+  position: absolute !important;
+  right: 10px !important;
+  bottom: 10px !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 150px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  z-index: 5 !important;
+}
+.game-credit img {
+  display: block !important;
+  width: 24px !important;
+  height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  object-fit: contain !important;
+  flex: 0 0 24px !important;
+}
+
+/* Detective Soft — unmistakable face, including during the chase. */
+.soft{width:126px;padding:5px 4px}
+.soft-portrait{width:112px;height:112px;object-fit:contain;object-position:center}
+.soft-bubble{right:154px;max-width:230px}
+@media(max-width:520px){.soft{width:102px;padding:3px}.soft-portrait{width:92px;height:92px}.soft-bubble{right:110px;max-width:145px}}
 </style></head>
 <body><main class="game">
-<header class="top"><div class="brand">GOONERMAN</div><div class="stats"><span>LIKES <b id="likes">00</b></span><span>RATING <b id="rating">100%</b></span><span>STATUS <b id="status">ON THE RUN</b></span></div></header>
-<section class="stage"><canvas id="game" width="672" height="480" aria-label="GOONERMAN maze game"></canvas><aside class="soft"><svg class="soft-portrait" viewBox="0 0 16 16" role="img" aria-label="Detective Soft, black-haired pixel-art detective in black">
-<rect width="16" height="16" fill="#21152f"/>
-<!-- long black hair --> <path fill="#08070d" d="M2 3h12v10h-2v2H4v-2H2zM4 1h8v2H4z"/>
-<!-- face --> <path fill="#d99a78" d="M5 4h6v7H5z"/>
-<!-- fringe --> <path fill="#08070d" d="M4 3h8v3H9L8 5 7 6H4z"/>
-<!-- expressive eyes --> <path fill="#fff" d="M5 7h2v2H5zm4 0h2v2H9z"/><path fill="#17101d" d="M6 7h1v2H6zm4 0h1v2h-1z"/><path fill="#e9c5b2" d="M7 10h2v1H7z"/>
-<!-- black fitted outfit --> <path fill="#111018" d="M4 11h8v4H4zM3 12h2v3H3zm8 0h2v3h-2z"/><path fill="#d5b2cc" d="M7 11h2v1H7z"/>
-<!-- badge + whistle --> <path fill="#e7c45c" d="M11 12h1v1h-1zM13 8h1v2h-1z"/>
-</svg><strong>DETECTIVE<br>SOFT</strong><div>WANTED: GOONERMAN</div><div id="softState" class="soft-label">EYES ON YOU</div><div class="soft-whistle">♫ ♪</div></aside><div class="soft-bubble" id="softLine" aria-live="polite">I see you, Goonerman.</div><aside class="live-feed"><b>LIVE FEED</b><span id="feedLine">chat is watching 👀</span></aside>
-<div class="overlay" id="intro"><div class="box"><h2>FIND THE EXIT!</h2><p>Collect followers. Dodge Detective Soft. Find one of three secret passages — or reach the exit with enough likes.</p><p><b>WASD / ARROWS</b> to move. Don't hit walls. Don't turn back in a dead end.</p><button id="start">INSERT COIN · START</button></div></div>
-<div class="overlay" id="end" hidden><div class="box"><h2 id="endTitle">GAME OVER</h2><p id="endText">The internet has spoken.</p><button id="restart">TRY AGAIN</button></div></div>
+<header class="top"><div class="brand"><img src="assets/logo_pixiedot.png" alt="PixieDot"><span>GOONERMAN</span></div><div class="stats"><span>LEVEL <b id="levelNumber">1/5</b></span><span>LIKES <b id="likes">00</b></span><span>RATING <b id="rating">100%</b></span><span>STATUS <b id="status">ON THE RUN</b></span></div></header>
+<section class="stage"><canvas id="game" width="672" height="480" aria-label="GOONERMAN maze game"></canvas><div class="game-credit"><img src="assets/logo_pixiedot.png" alt=""><span>PIXIEDOT GAMES</span></div><aside class="soft"><img class="soft-portrait" src="assets/soft-portrait.png" alt="Detective Soft"><strong>DETECTIVE<br>SOFT</strong><div>WANTED: GOONERMAN</div><div id="softState" class="soft-label">EYES ON YOU</div><div class="soft-whistle">♫ ♪</div></aside><div class="soft-bubble" id="softLine" aria-live="polite">I see you, Goonerman.</div><aside class="live-feed"><b>LIVE FEED</b><span id="feedLine">chat is watching 👀</span></aside>
+<div class="overlay" id="disclaimer">
+  <div class="box">
+    <h2>PLAYER DISCRETION ADVISED</h2>
+    <p>Not for the faint-hearted, easily frustrated or emotionally attached to their sanity.</p>
+    <p>Expect chaos, questionable decisions, unexpected encounters and a potentially unreasonable amount of stress.</p>
+    <p>Play at your own risk. We are not responsible for lost patience, bruised egos or questionable life choices.</p>
+    <h2>DISCLAIMER</h2>
+    <p>All characters and events depicted in this game are fictional. Any resemblance to actual persons, living or dead, or actual events is purely coincidental.</p>
+    <button id="disclaimerContinue">I UNDERSTAND — CONTINUE</button>
+  </div>
+</div>
+<div class="overlay" id="intro" hidden><div class="box"><div class="pixiedot-presents"><img src="assets/logo_pixiedot.png" alt="PixieDot"><span>PIXIEDOT GAMES PRESENTS</span></div><p id="levelKicker" class="level-kicker">LEVEL 1 / 5</p><h2 id="introTitle">THE BEGINNING</h2><p id="introText">Meet GOONERMAN. Collect followers, find a secret passage and make your first escape from Detective Soft.</p><p><b>WASD / ARROWS</b> to move. Don't hit walls. Don't turn back in a dead end.</p><button id="start">INSERT COIN · START</button></div></div>
+<div class="overlay" id="end" hidden><div class="box"><h2 id="endTitle">GAME OVER</h2><p id="endText">The internet has spoken.</p><button id="restart">TRY AGAIN</button><button id="nextLevel" hidden>NEXT LEVEL →</button></div></div>
 </section>
 <div class="hud-note"><span>♥ = FOLLOWER / LIKE　　✦ = SECRET PASSAGE</span><span>ONE LIFE. ONE MAZE. NO MERCY.</span></div>
 <div class="controls"><button id="musicToggle" type="button" aria-pressed="true">MUSIC ON</button><span>MOVE</span><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
@@ -37,56 +167,182 @@ canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;image
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 const W=21,H=15,T=32;
-const map=[
-'#####################',
-'#S....#....#....#...#',
-'###.#.#.##.#.##.#.#.#',
-'#...#...#..#....#.#.#',
-'#.#####.#.######.#..#',
-'#.....#.#......#....#',
-'###.#.#.######.###.##',
-'#...#...#....#...#..#',
-'#.#######.##.###.#..#',
-'#.......#....#...#..#',
-'#.#####.####.#.###.##',
-'#...#...#....#......#',
-'##..#.###.######.####',
-'#....#.....#....E...#',
-'#####################'];
-let player,likes,rating,gameState,moveLock,soft,softTick,prevDir,secretUsed,collectibles,particles,audioCtx,lastLineStep=0,musicTimer=null,musicOn=true,musicStep=0;
+const LEVELS=[
+ {name:'THE BEGINNING',intro:'Meet GOONERMAN. Collect followers, find a secret passage and make your first escape from Detective Soft.',seed:11,need:12,portalNeed:8,speed:1},
+ {name:'UNDERGROUND',intro:'The tunnels twist deeper. More obstacles, hidden routes and a faster Detective Soft are waiting below.',seed:29,need:10,speed:1.15},
+ {name:'SURVEILLANCE',intro:'She is learning your habits. Detective Soft predicts your route and the maze is no longer on your side.',seed:47,need:12,speed:1.3},
+ {name:'DIGITAL CHAOS',intro:'The system is breaking apart. Longer routes, fewer safe turns and a relentless pursuit.',seed:83,need:14,speed:1.5},
+ {name:'THE FINAL ESCAPE',intro:'One last maze. Detective Soft is at full speed. Make every follower count and find the final exit.',seed:101,need:16,speed:1.7}
+];
+let levelIndex=0,levelSpeed=1;
+function makeLevel(seed){
+ if(seed===11){const original=['#####################','#S....#....#....#...#','###.#.#.##.#.##.#.#.#','#...#...#..#....#.#.#','#.#####.#.######.#..#','#.....#.#......#....#','###.#.#.######.###.##','#...#...#....#...#..#','#.#######.##.###.#..#','#.......#....#...#..#','#.#####.####.#.###.##','#...#...#....#......#','##..#.###.######.####','#....#.....#....E...#','#####################'];return {map:original,portals:[{x:1,y:5,to:[17,11],id:1},{x:9,y:7,to:[17,3],id:2},{x:5,y:11,to:[16,13],id:3}],food:new Set(['3,1','4,1','7,1','8,1','10,3','15,3','3,5','5,5','7,7','10,7','14,7','17,7','2,9','5,9','10,9','15,11','18,11','8,13','11,13','14,13'])};}
+ const grid=Array.from({length:H},()=>Array(W).fill('#'));
+ const rand=(()=>{let n=seed;return()=>{n=(n*1664525+1013904223)>>>0;return n/4294967296}})();
+ const stack=[[1,1]],seen=new Set(['1,1']);grid[1][1]='.';
+ while(stack.length){const [x,y]=stack[stack.length-1];const opts=[[0,-2],[2,0],[0,2],[-2,0]].map(([dx,dy])=>[x+dx,y+dy]).filter(([nx,ny])=>nx>0&&nx<W-1&&ny>0&&ny<H-1&&!seen.has(nx+','+ny));if(!opts.length){stack.pop();continue;}const [nx,ny]=opts[Math.floor(rand()*opts.length)];grid[(y+ny)/2][(x+nx)/2]='.';grid[ny][nx]='.';seen.add(nx+','+ny);stack.push([nx,ny]);}
+ // Add a few loops so the maps feel like arcade mazes rather than a single corridor.
+ for(let i=0;i<13;i++){const x=1+Math.floor(rand()*9)*2,y=1+Math.floor(rand()*6)*2;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])if(rand()>.62&&x+dx>0&&x+dx<W-1&&y+dy>0&&y+dy<H-1)grid[y+dy][x+dx]='.';}
+ grid[1][1]='S';grid[H-2][W-2]='E';
+ const corridors=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(grid[y][x]==='.'&&!(x===1&&y===1))corridors.push([x,y]);
+ const chosen=[];while(chosen.length<3&&corridors.length){const i=Math.floor(rand()*corridors.length);chosen.push(corridors.splice(i,1)[0]);}
+ const portalTargets=[[W-2,1],[1,H-2],[W-2,H-2]];const nextPortals=chosen.map(([x,y],i)=>({x,y,to:portalTargets[i],id:i+1}));
+ const startKey='1,1',endKey=(W-2)+','+(H-2);const blocked=new Set([startKey,endKey,...chosen.map(([x,y])=>x+','+y)]);
+ const food=corridors.filter(([x,y])=>!blocked.has(x+','+y)).sort(()=>rand()-.5).slice(0,Math.min(18,LEVELS[levelIndex].need+5)).map(([x,y])=>x+','+y);
+ return {map:grid.map(row=>row.join('')),portals:nextPortals,food:new Set(food)};
+}
+let map,portals;
+function loadLevel(index){levelIndex=index;const data=makeLevel(LEVELS[index].seed);map=data.map;portals=data.portals;collectibles=data.food;levelSpeed=LEVELS[index].speed;player={x:1,y:1,dir:'right',step:0};soft=null;softActive=false;softTick=0;prevDir=null;secretUsed=[];particles=[];lastLineStep=0;gameState='playing';$('levelNumber').textContent=(index+1)+'/5';$('levelKicker').textContent='LEVEL '+(index+1)+' / 5';$('introTitle').textContent=LEVELS[index].name;$('introText').textContent=LEVELS[index].intro;$('intro').hidden=true;$('end').hidden=true;updateHUD();draw();say('New level. Same little criminal.');feed('LIVE: LEVEL '+(index+1)+' — '+LEVELS[index].name);}
+
+const softSprite = new Image();
+softSprite.src = 'assets/soft-portrait.png';
+
+let player,likes,rating,gameState,moveLock,soft,softActive,softTick,prevDir,secretUsed,collectibles,particles,audioCtx,lastLineStep=0,musicTimer=null,musicOn=true,musicStep=0,musicStartToken=0;musicWasPlayingBeforeHidden=false;
 const sprite=new Image();sprite.src='assets/goonerman-sprite.png';
 const $=id=>document.getElementById(id);
 const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-const portals=[{x:1,y:5,to:[17,11],id:1},{x:9,y:7,to:[17,3],id:2},{x:5,y:11,to:[16,13],id:3}];
+
 function say(line,alert=false){const bubble=$('softLine');bubble.textContent=line;bubble.classList.toggle('alert',alert);$('softState').textContent=alert?'WHISTLE!':'EYES ON YOU'}
 function feed(line){$('feedLine').textContent=line}
-function audio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
-function tone(freq,duration,wave='square',volume=.045,when=0,slide=null){const ac=audio();if(!ac)return;const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=wave;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(1,slide),t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+duration+.02)}
+function audio(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return null;
+ if(!audioCtx||audioCtx.state==='closed')audioCtx=new AC();
+ return audioCtx;
+}
+function unlockAudio(){
+ const ac=audio();
+ if(!ac)return;
+ const resume=ac.state==='running'?Promise.resolve():ac.resume();
+ resume.then(()=>{
+  if(musicWasPlayingBeforeHidden&&musicOn&&gameState==='playing'){
+   startMusic(false);
+  }
+ }).catch(error=>console.warn('Audio unlock failed:',error));
+}
+function tone(freq,duration,wave='square',volume=.045,when=0,slide=null){
+ const ac=audio();
+ if(!ac)return;
+ const play=()=>{
+  if(ac.state!=='running')return;
+  const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();
+  o.type=wave;
+  o.frequency.setValueAtTime(freq,t);
+  if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(1,slide),t+duration);
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(volume,t+.008);
+  g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  o.connect(g);g.connect(ac.destination);
+  o.start(t);o.stop(t+duration+.02);
+ };
+ if(ac.state==='running')play();
+ else ac.resume().then(play).catch(error=>console.warn('Sound effect failed:',error));
+}
 function sound(kind){if(kind==='step'){tone(player.step%2?190:220,.065,'square',.018);return}if(kind==='like'){tone(660,.09,'square',.055);tone(990,.12,'square',.045,.075);tone(1320,.15,'triangle',.035,.16);return}if(kind==='bump'){tone(145,.18,'square',.065,0,55);tone(75,.16,'triangle',.04,.04,40);return}if(kind==='whistle'){tone(1850,.22,'sine',.09,0,2600);tone(2450,.24,'sine',.075,.2,1300);return}if(kind==='bust'){tone(170,.3,'sawtooth',.06,0,55);return}if(kind==='win'){[660,880,1100,1320].forEach((n,i)=>tone(n,.13,'square',.045,i*.11));return}if(kind==='start'){[330,440,660].forEach((n,i)=>tone(n,.09,'square',.035,i*.08));}}
 // Original looping 8-bit chase theme: bright lead, bouncy bass and tiny percussion.
 const melody=[659,0,784,988,784,659,523,0,587,659,784,0,988,784,659,523,659,0,784,988,1175,988,784,659,587,0,659,784,659,523,494,0];
 function musicTick(){if(!musicOn||gameState!=='playing')return;const i=musicStep++%melody.length,n=melody[i],ac=audio();if(!ac)return;const t=ac.currentTime;if(n)tone(n,.105,'square',.022);if(i%4===0)tone([110,146.8,98,130.8][Math.floor(i/4)%4],.19,'triangle',.045);if(i%2===0)tone(70,.035,'square',.012,.01,45)}
-function startMusic(){stopMusic();if(!musicOn)return;musicStep=0;musicTick();musicTimer=setInterval(musicTick,145)}
-function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
-function reset(){player={x:1,y:1,dir:'right',step:0};soft={x:19,y:13};softTick=0;likes=0;rating=100;gameState='intro';moveLock=false;softTick=0;prevDir=null;secretUsed=[];collectibles=new Set(['3,1','4,1','7,1','8,1','10,3','15,3','3,5','5,5','7,7','10,7','14,7','17,7','2,9','5,9','10,9','15,11','18,11','8,13','11,13','14,13']);particles=[];lastLineStep=0;say('I see you, Goonerman.');updateHUD();draw()}
+async function startMusic(resetTrack=true){
+ stopMusic();
+ const token=musicStartToken;
+ if(!musicOn||gameState!=='playing')return;
+ const ac=audio();
+ if(!ac)return;
+ try{
+  if(ac.state!=='running')await ac.resume();
+ }catch(error){
+  console.warn('AudioContext resume failed:',error);
+  return;
+ }
+ if(ac.state!=='running'||token!==musicStartToken||!musicOn||gameState!=='playing')return;
+ if(resetTrack)musicStep=0;
+ musicWasPlayingBeforeHidden=false;
+ musicTick();
+ musicTimer=setInterval(musicTick,145);
+}
+function stopMusic(){
+ musicStartToken++;
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+}
+document.addEventListener('visibilitychange',async()=>{
+ if(document.hidden){
+  musicWasPlayingBeforeHidden=Boolean(musicTimer&&musicOn&&gameState==='playing');
+  stopMusic();
+  if(audioCtx&&audioCtx.state==='running'){
+   try{await audioCtx.suspend()}
+   catch(error){console.warn('Audio suspend failed:',error)}
+  }
+  return;
+ }
+ if(musicWasPlayingBeforeHidden&&musicOn&&gameState==='playing'){
+  startMusic(false);
+ }
+});
+function reset(){likes=0;rating=100;moveLock=false;levelIndex=0;const data=makeLevel(LEVELS[0].seed);map=data.map;portals=data.portals;collectibles=data.food;gameState='intro';player={x:1,y:1,dir:'right',step:0};soft=null;softActive=false;softTick=0;prevDir=null;secretUsed=[];particles=[];lastLineStep=0;$('levelNumber').textContent='1/5';$('levelKicker').textContent='LEVEL 1 / 5';$('introTitle').textContent=LEVELS[0].name;$('introText').textContent=LEVELS[0].intro;say('I see you, Goonerman.');updateHUD();draw()}
 function wall(x,y){return x<0||y<0||x>=W||y>=H||map[y][x]==='#'}
+function spawnSoftBehind(){
+ const [dx,dy]=dirs[player.dir]||dirs.right;
+ const queue=[[player.x,player.y,0]];
+ const visited=new Set([player.x+','+player.y]);
+ let best=null,bestScore=-Infinity;
+
+ while(queue.length){
+  const [x,y,d]=queue.shift();
+  if(d>=3&&d<=7){
+   const alignment=((x-player.x)*(-dx)+(y-player.y)*(-dy))/d;
+   const score=alignment*100-Math.abs(d-5)*8;
+   if(score>bestScore){bestScore=score;best={x,y}}
+  }
+  if(d>=7)continue;
+  for(const [mx,my] of Object.values(dirs)){
+   const nx=x+mx,ny=y+my,key=nx+','+ny;
+   if(!wall(nx,ny)&&!visited.has(key)){
+    visited.add(key);
+    queue.push([nx,ny,d+1]);
+   }
+  }
+ }
+ if(!best){
+  say('I am coming for you.',true);
+  return;
+ }
+ soft=best;
+ softActive=true;
+ softTick=0;
+ say('You got too popular. Now run.',true);
+ feed('LIVE: DETECTIVE SOFT IS ON THE MAP 👀');
+}
+function awardLikes(amount){
+ for(let i=0;i<amount;i++){
+  likes++;
+  if(likes>=(6-Math.min(2,levelIndex))){
+   if(!softActive)spawnSoftBehind();
+   else if((likes%Math.max(1,Math.round(2/levelSpeed)))===0)moveSoft();
+   if(gameState!=='playing')return;
+  }
+ }
+}
 function updateHUD(){$('likes').textContent=String(likes).padStart(2,'0');$('rating').textContent=rating+'%';$('status').textContent=gameState==='playing'?'ON THE RUN':gameState==='won'?'ESCAPED':'IN DANGER';$('softState').textContent=gameState==='playing'?'TRACKING':'ON DUTY'}
-function end(won,title,msg){if(gameState!=='playing')return;stopMusic();gameState=won?'won':'over';updateHUD();$('endTitle').textContent=title;$('endText').textContent=msg;$('end').hidden=false;if(won){say('Damn. He got away!',true);sound('win')}else{say('STOP RIGHT THERE! *FWEEEEET!*',true);feed('LIVE: ARRESTED. CLIP IT.');sound('whistle');setTimeout(()=>sound('bust'),130)}}
+function end(won,title,msg){if(gameState!=='playing')return;stopMusic();gameState=won?'won':'over';updateHUD();$('endTitle').textContent=won&&levelIndex===4?'THE FINAL ESCAPE!':title;$('endText').textContent=won&&levelIndex===4?'You completed all five levels. The internet may never recover.':won&&levelIndex<4?msg+' Your likes and rating carry into the next level.':msg;if(won&&levelIndex<4){$('restart').hidden=true;$('nextLevel').hidden=false;$('nextLevel').textContent='NEXT: '+LEVELS[levelIndex+1].name+' →';}else{$('restart').hidden=false;$('nextLevel').hidden=true;$('restart').textContent=won?'PLAY AGAIN':'TRY AGAIN';} $('end').hidden=false;if(won){say('Damn. He got away!',true);sound('win')}else{say('STOP RIGHT THERE! *FWEEEEET!*',true);feed('LIVE: ARRESTED. CLIP IT.');sound('whistle');setTimeout(()=>sound('bust'),130)}}
 function move(dir){if(gameState!=='playing'||moveLock)return;const [dx,dy]=dirs[dir];const nx=player.x+dx,ny=player.y+dy;
  if(wall(nx,ny)){rating=Math.max(0,rating-25);sound('bump');sound('whistle');say('HEY! WALL! FREEZE! *FWEEEEET!*',true);feed('CHAT: FREE MY MAN 😭');updateHUD();end(false,'BUSTED!','You hit a wall. Detective Soft blows her whistle and arrests you. Back to the beginning.');return}
  if(prevDir&&dir===opposite(prevDir)&&isDeadEnd(player.x,player.y)){say('Wrong way, creep. I was waiting.',true);end(false,'CAUGHT!','You turned back in a dead end. Detective Soft blows her whistle.');return}
  player.x=nx;player.y=ny;player.dir=dir;player.step++;sound('step');
- const key=nx+','+ny;if(collectibles.has(key)){collectibles.delete(key);likes+=1;rating=Math.min(100,rating+2);sound('like');say('Another follower? You are obsessed with attention.');feed(["BRO THINKS HE'S HIM 💀","main character syndrome fr","LET HIM COOK 🔥","bro farming likes 😭"][likes%4])}
- const portal=portals.find(p=>p.x===nx&&p.y===ny&&!secretUsed.includes(p.id));if(portal){secretUsed.push(portal.id);likes+=3;rating=Math.min(100,rating+5);player.x=portal.to[0];player.y=portal.to[1];sound('like');say('A secret passage?! Keep moving!',true);if(likes>=8){end(true,'YOU ESCAPED!','A secret passage, a loyal audience, and a clean getaway.');return}}
+ const key=nx+','+ny;if(collectibles.has(key)){collectibles.delete(key);awardLikes(1);if(gameState!=='playing')return;rating=Math.min(100,rating+2);sound('like');say('Another follower? You are obsessed with attention.');feed(["BRO THINKS HE'S HIM 💀","main character syndrome fr","LET HIM COOK 🔥","bro farming likes 😭"][likes%4])}
+ const portal=portals.find(p=>p.x===nx&&p.y===ny&&!secretUsed.includes(p.id));if(portal){secretUsed.push(portal.id);player.x=portal.to[0];player.y=portal.to[1];if(!softActive&&likes+3>=(LEVELS[levelIndex].portalNeed||LEVELS[levelIndex].need)){likes+=3;rating=Math.min(100,rating+5);sound('like');end(true,'YOU ESCAPED!','A secret passage, a loyal audience, and a clean getaway.');return}awardLikes(3);if(gameState!=='playing')return;rating=Math.min(100,rating+5);sound('like');say('A secret passage?! Keep moving!',true)}
  if(rating<30){end(false,'RATING COLLAPSE','The likes dried up. The crowd turned. Detective Soft made the arrest.');return}
- if(map[player.y][player.x]==='E'){if(likes>=12)end(true,'EXIT FOUND!','You made it out with '+likes+' followers. Popularity is a strange currency.');else end(false,'NOT ENOUGH CLOUT','The exit needs 12 likes. The audience was not convinced.');return}
- prevDir=dir;if(player.step-lastLineStep>=5){lastLineStep=player.step;const lines=['I know exactly what you are hiding.','The crowd loves you. I do not.','Keep running. Your little fan club cannot save you.','That trench coat is NOT fooling anyone.','I am right behind you.'];say(lines[Math.floor(Math.random()*lines.length)])}updateHUD();if(player.x===soft.x&&player.y===soft.y){end(false,'ARRESTED!','Detective Soft caught up with you.');return}if(player.step%3===0)moveSoft();draw();
+ if(map[player.y][player.x]==='E'){if(likes>=LEVELS[levelIndex].need)end(true,'LEVEL CLEARED!','You escaped with '+likes+' followers. Popularity is a strange currency.');else end(false,'NOT ENOUGH CLOUT','The exit needs '+LEVELS[levelIndex].need+' likes. The audience was not convinced.');return}
+ prevDir=dir;if(player.step-lastLineStep>=5){lastLineStep=player.step;const lines=['I know exactly what you are hiding.','The crowd loves you. I do not.','Keep running. Your little fan club cannot save you.','That trench coat is NOT fooling anyone.','I am right behind you.'];say(lines[Math.floor(Math.random()*lines.length)])}updateHUD();draw();
 }
 function opposite(d){return({up:'down',down:'up',left:'right',right:'left'})[d]}
 function isDeadEnd(x,y){return Object.values(dirs).filter(([dx,dy])=>!wall(x+dx,y+dy)).length<=1}
 function moveSoft(){
+ if(!softActive||!soft)return;
  const startKey=soft.x+','+soft.y;
- const targetKey=player.x+','+player.y;
+ let targetX=player.x,targetY=player.y;
+ // From Surveillance onward, Soft aims ahead along the player's current route.
+ if(levelIndex>=2){const [pdX,pdY]=dirs[player.dir]||dirs.right;for(let step=0;step<levelIndex-1;step++){const px=targetX+pdX,py=targetY+pdY;if(wall(px,py))break;targetX=px;targetY=py;}}
+ const targetKey=targetX+','+targetY;
  const queue=[[soft.x,soft.y]];
  const visited=new Set([startKey]);
  const previous=new Map();
@@ -136,26 +392,129 @@ function draw(){ctx.fillStyle='#080610';ctx.fillRect(0,0,canvas.width,canvas.hei
  for(const p of portals)if(!secretUsed.includes(p.id)){ctx.fillStyle='#ffe34c';ctx.fillRect(p.x*T+7,p.y*T+7,18,18);ctx.fillStyle='#391044';ctx.font='bold 14px monospace';ctx.fillText('✦',p.x*T+8,p.y*T+21)}
  // Exit
  const ex=map.findIndex(row=>row.includes('E')),ey=map[ex].indexOf('E');ctx.fillStyle='#ffe34c';ctx.fillRect(ey*T+4,ex*T+4,24,24);ctx.fillStyle='#170c21';ctx.font='bold 10px monospace';ctx.fillText('EXIT',ey*T+4,ex*T+19);
- // Detective Soft: black hair, striking eyes and black outfit; poses change as she moves.
- const sx=soft.x*T, sy=soft.y*T, anim=Math.floor(softTick/2)%2, close=Math.abs(player.x-soft.x)+Math.abs(player.y-soft.y)<=3;
- // hair silhouette and face
- ctx.fillStyle='#08070d';ctx.fillRect(sx+8,sy+3,16,23);ctx.fillRect(sx+6,sy+8,4,17);ctx.fillRect(sx+22,sy+8,4,17);
- ctx.fillStyle='#d99a78';ctx.fillRect(sx+11,sy+8,10,11);
- ctx.fillStyle='#08070d';ctx.fillRect(sx+10,sy+6,13,4);ctx.fillRect(sx+10,sy+10,3,3);
- // expressive eyes
- ctx.fillStyle='#fff';ctx.fillRect(sx+12,sy+12,3,2);ctx.fillRect(sx+18,sy+12,3,2);ctx.fillStyle='#17101d';ctx.fillRect(sx+13,sy+12,1,2);ctx.fillRect(sx+19,sy+12,1,2);
- // fitted black jacket, legs and boots
- ctx.fillStyle='#111018';ctx.fillRect(sx+10,sy+19,13,8);ctx.fillRect(sx+11,sy+26,4,4+(anim?1:0));ctx.fillRect(sx+18,sy+26,4,4+(anim?0:1));
- ctx.fillStyle='#05050a';ctx.fillRect(sx+10,sy+29+(anim?1:0),5,2);ctx.fillRect(sx+18,sy+29+(anim?0:1),5,2);
- ctx.fillStyle='#d7b6ce';ctx.fillRect(sx+15,sy+20,2,5);ctx.fillStyle='#e7c45c';ctx.fillRect(sx+21,sy+21,2,2);
- // whistle pose when close / caught
- if(close||gameState==='over'){ctx.fillStyle='#e7c45c';ctx.fillRect(sx+24,sy+10,3,2);ctx.fillRect(sx+25,sy+7,2,3)}
+ // Detective Soft appears on the map only after the chase begins.
+ if(softActive&&soft&&softSprite.complete&&softSprite.naturalWidth){
+  const sx=soft.x*T, sy=soft.y*T;
+  const close=Math.abs(player.x-soft.x)+Math.abs(player.y-soft.y)<=3;
+  const bob=Math.sin(softTick*0.35)*1.2;
+  ctx.save();
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(softSprite,sx-26,sy-58+bob,84,84);
+  if(close||gameState==='over'){
+   ctx.fillStyle='#e7c45c';
+   ctx.font='bold 14px monospace';
+   ctx.fillText(levelIndex>=2?'😠':'♫',sx+23,sy+10);
+  } else if(levelIndex>=2) { ctx.fillStyle='#ff8edc';ctx.font='bold 14px monospace';ctx.fillText('…',sx+23,sy+10);
+  }
+  ctx.restore();
+ }
  // GOONERMAN original sprite
  if(sprite.complete&&sprite.naturalWidth){ctx.save();ctx.translate(player.x*T+16,player.y*T+28);let flap=Math.sin(player.step*1.6)*.07;ctx.rotate(flap);ctx.drawImage(sprite,-14,-30,29,60);ctx.restore()}else{ctx.fillStyle='#b97837';ctx.fillRect(player.x*T+8,player.y*T+5,16,24)}
  // tiny scanline texture
  ctx.fillStyle='#ffffff08';for(let y=0;y<480;y+=4)ctx.fillRect(0,y,672,1);
 }
 function start(){reset();gameState='playing';$('intro').hidden=true;say('Run, little celebrity. Run.');feed('LIVE: he is farming clout again 💀');sound('start');startMusic();updateHUD();draw()}
-window.addEventListener('keydown',e=>{const key=e.key.toLowerCase(),dir=({arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'})[key];if(dir){e.preventDefault();move(dir)}if(key===' '&&gameState!=='playing')start()});document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('click',()=>move(b.dataset.dir));b.addEventListener('touchstart',e=>{e.preventDefault();move(b.dataset.dir)},{passive:false})});$('start').addEventListener('click',start);$('restart').addEventListener('click',()=>{$('end').hidden=true;$('intro').hidden=false;stopMusic();reset()});$('musicToggle').addEventListener('click',()=>{musicOn=!musicOn;$('musicToggle').textContent=musicOn?'MUSIC ON':'MUSIC OFF';$('musicToggle').setAttribute('aria-pressed',String(musicOn));if(musicOn&&gameState==='playing')startMusic();else stopMusic()});reset();
+/* Unlock Web Audio directly from real user gestures in Safari. */
+window.addEventListener('pointerdown',unlockAudio,{capture:true});
+window.addEventListener('keydown',unlockAudio,{capture:true});
+window.addEventListener('keydown',e=>{
+ const key=e.key.toLowerCase();
+ if(key==='enter'){
+  const button=!$('disclaimer').hidden?$('disclaimerContinue'):!$('intro').hidden?$('start'):!$('end').hidden?(!$('nextLevel').hidden?$('nextLevel'):$('restart')):null;
+  if(button){e.preventDefault();if(!e.repeat)button.click();return}
+ }
+ const dir=({arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'})[key];
+ if(dir){e.preventDefault();move(dir)}
+ if(key===' '){
+  if(!$('disclaimer').hidden){e.preventDefault();$('disclaimerContinue').click()}
+  else if(!$('intro').hidden){e.preventDefault();$('start').click()}
+ }
+});document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('click',()=>move(b.dataset.dir));b.addEventListener('touchstart',e=>{e.preventDefault();move(b.dataset.dir)},{passive:false})});$('disclaimerContinue').addEventListener('click',()=>{$('disclaimer').hidden=true;$('intro').hidden=false});
+$('start').addEventListener('click',start);$('restart').addEventListener('click',()=>{$('end').hidden=true;$('intro').hidden=false;stopMusic();reset()});$('nextLevel').addEventListener('click',()=>{loadLevel(levelIndex+1);startMusic();sound('start')});$('musicToggle').addEventListener('click',()=>{musicOn=!musicOn;$('musicToggle').textContent=musicOn?'MUSIC ON':'MUSIC OFF';$('musicToggle').setAttribute('aria-pressed',String(musicOn));if(musicOn&&gameState==='playing')startMusic();else stopMusic()});
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin) return;
+  if (event.data === 'GOONERMAN_STOP') stopMusic();
+  if (event.data === 'GOONERMAN_RESUME' && gameState === 'playing' && musicOn) {
+    startMusic();
+  }
+});
+reset();
 })();
 </script></body></html>
+
+
+/* PIXIEDOT GAMES BRANDING */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  background: #000;
+  border: 1px solid #ff007a;
+}
+.pixiedot-presents {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 15px;
+  color: #ff007a;
+  font: 9px 'Press Start 2P';
+  line-height: 1.6;
+}
+.pixiedot-presents img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  background: #000;
+  border: 1px solid #ff007a;
+}
+.game-credit {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 5px;
+  background: #000;
+  border: 1px solid #ff007a;
+  color: #ff8ac2;
+  font: 7px 'Share Tech Mono', monospace;
+  opacity: .78;
+  pointer-events: none;
+}
+.game-credit img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+@media (max-width: 520px) {
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  .pixiedot-presents {
+    font-size: 7px;
+    gap: 7px;
+  }
+  .pixiedot-presents img {
+    width: 44px;
+    height: 44px;
+  }
+  .game-credit {
+    right: 5px;
+    bottom: 5px;
+    font-size: 6px;
+  }
+  .game-credit img {
+    width: 18px;
+    height: 18px;
+  }
+}

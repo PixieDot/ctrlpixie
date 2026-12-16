@@ -75,6 +75,13 @@
     el.hidden = true;
     el.style.display = 'none';
     el.classList.remove('active', 'maximized');
+    if (el.id === 'goonerman-window') {
+      const frame = el.querySelector('iframe');
+      if (frame) {
+        frame.dataset.savedSrc = frame.getAttribute('src') || 'goonerman.html';
+        frame.removeAttribute('src');
+      }
+    }
     if (activeWindow === el) focusTopVisible(el);
     else updateTaskbar();
   }
@@ -148,7 +155,7 @@
     const w = desktop.clientWidth;
     const margin = w >= 1200 ? 22 : 16;
     const gap = 18;
-    const ids = ['icons-window', 'welcome-window', 'status-window', 'audit-window', 'math-window', 'privacy-window', 'lab-window'];
+    const ids = ['welcome-window', 'status-window', 'audit-window', 'math-window', 'privacy-window', 'lab-window'];
     const get = id => document.getElementById(id);
     const set = (id, x, y, width) => {
       const el = get(id);
@@ -166,23 +173,20 @@
     };
     let y = 94;
     if (w >= 1200) {
-      const widths = [270, Math.min(455, Math.floor(w * .36))];
+      const widths = [Math.min(455, Math.floor(w * .36)), 220];
       const total = widths.reduce((a,b)=>a+b,0) + gap;
       const left = Math.max(margin, Math.floor((w-total)/2));
-      ['icons-window','welcome-window'].forEach((id,i)=>set(id,left+widths.slice(0,i).reduce((a,b)=>a+b,0)+gap*i,y,widths[i]));
-      y += Math.max(height('icons-window'),height('welcome-window')) + 16;
-      set('status-window', Math.max(margin, w - margin - 235), y, 220);
-      y += height('status-window') + 18;
+      ['welcome-window','status-window'].forEach((id,i)=>set(id,left+widths.slice(0,i).reduce((a,b)=>a+b,0)+gap*i,y,widths[i]));
+      y += Math.max(height('welcome-window'),height('status-window')) + 16;
       const cardGap = 16, cardW = Math.min(260, Math.floor((w - margin*2 - cardGap*3)/4));
       const totalCards = cardW*4+cardGap*3;
       ['audit-window','math-window','privacy-window','lab-window'].forEach((id,i)=>set(id,(w-totalCards)/2+i*(cardW+cardGap),y,cardW));
       y += Math.max(...['audit-window','math-window','privacy-window','lab-window'].map(height)) + 24;
     } else if (w >= 760) {
       const colW = Math.floor((w - margin*2 - gap)/2);
-      y += row(['icons-window','welcome-window'],y,[Math.min(270,colW),colW]) + 20;
-      y += row(['status-window','audit-window'],y,[colW,colW]) + 20;
-      y += row(['math-window','privacy-window'],y,[colW,colW]) + 20;
-      y += row(['lab-window'],y,[colW]) + 20;
+      y += row(['welcome-window','status-window'],y,[colW,colW]) + 20;
+      y += row(['audit-window','math-window'],y,[colW,colW]) + 20;
+      y += row(['privacy-window','lab-window'],y,[colW,colW]) + 20;
     } else {
       const full = w - margin*2;
       for (const id of ids) { set(id,margin,y,full); y += height(id) + 18; }
@@ -296,7 +300,13 @@
     if (opener) openWindow(opener.dataset.open);
     if (event.target.closest('#music-launch')) { openWindow('music-window'); showSpotify(); }
     if (event.target.closest('#cassette-play')) showSpotify();
-    if (event.target.closest('#launch-goonerman')) openWindow('goonerman-window');
+    if (event.target.closest('#launch-goonerman')) {
+      openWindow('goonerman-window');
+      const frame = document.querySelector('#goonerman-window iframe');
+      if (frame && !frame.getAttribute('src')) {
+        frame.setAttribute('src', frame.dataset.savedSrc || 'goonerman.html');
+      }
+    }
   });
 
   document.getElementById('start-button')?.addEventListener('click', () => {
@@ -306,6 +316,30 @@
   });
 
   layoutDesktop();
+
+  // Recalculate startup window positions after web fonts finish loading.
+  const relayoutAfterFonts = () => {
+    requestAnimationFrame(() => requestAnimationFrame(layoutDesktop));
+  };
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(relayoutAfterFonts);
+  }
+  let resizeTimer;
+
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+
+  resizeTimer = setTimeout(() => {
+    layoutDesktop();
+
+    windows.forEach(el => {
+      if (isVisible(el)) clampWindow(el);
+    });
+
+    ensureWorkspaceHeight();
+  }, 120);
+});
+
   enableInteract();
   window.addEventListener('resize', () => { layoutDesktop(); });
   const welcome = document.getElementById('welcome-window');
