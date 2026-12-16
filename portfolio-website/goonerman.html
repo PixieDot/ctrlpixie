@@ -142,6 +142,114 @@ canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;image
 .soft-portrait{width:112px;height:112px;object-fit:contain;object-position:center}
 .soft-bubble{right:154px;max-width:230px}
 @media(max-width:520px){.soft{width:102px;padding:3px}.soft-portrait{width:92px;height:92px}.soft-bubble{right:110px;max-width:145px}}
+
+
+/* SMALL PIXIEDOT WINDOW: fit the game without shrinking the intro typography. */
+@media (max-width: 760px), (max-height: 680px) {
+  html, body { height: 100%; min-height: 0; overflow: hidden; }
+  .game {
+    height: 100%;
+    min-height: 0;
+    padding: 5px;
+    gap: 5px;
+    overflow: hidden;
+  }
+  .top {
+    flex: 0 0 auto;
+    min-height: 0;
+    gap: 6px;
+    padding: 5px 7px;
+  }
+  .brand { gap: 5px !important; font-size: clamp(9px, 1.5vw, 13px); }
+  .brand img {
+    width: clamp(22px, 3.2vw, 30px) !important;
+    height: clamp(22px, 3.2vw, 30px) !important;
+    flex-basis: clamp(22px, 3.2vw, 30px) !important;
+  }
+  .stats { gap: 6px 9px; font-size: clamp(9px, 1.2vw, 12px); }
+  .stage { flex: 1 1 0; min-height: 0; min-width: 0; }
+  .stage canvas {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .hud-note {
+    flex: 0 0 auto;
+    gap: 5px;
+    font-size: clamp(8px, 1vw, 10px);
+    line-height: 1.2;
+  }
+  .controls {
+    flex: 0 0 auto;
+    min-height: 0;
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+  .controls button {
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: clamp(8px, .95vw, 10px);
+  }
+  .controls span { font-size: clamp(8px, .95vw, 10px); }
+  #musicToggle { padding-inline: 7px; }
+
+  /* Intro text stays readable; if the card is taller than the stage, it scrolls inside. */
+  #intro, #end { padding: 8px; }
+  #intro .box, #end .box {
+    width: min(390px, 100%);
+    max-width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: clamp(10px, 2vw, 16px);
+    box-shadow: 4px 4px 0 #5c1670;
+  }
+  #intro .pixiedot-presents { gap: 8px !important; font-size: clamp(9px, 1.2vw, 11px); }
+  #intro .pixiedot-presents img {
+    width: clamp(30px, 4vw, 42px) !important;
+    height: clamp(30px, 4vw, 42px) !important;
+    flex-basis: clamp(30px, 4vw, 42px) !important;
+  }
+  #intro .box h2, #end .box h2 {
+    margin: 7px 0;
+    font-size: clamp(14px, 2.1vw, 19px);
+    line-height: 1.5;
+  }
+  #intro .box p, #end .box p {
+    margin: 6px 0;
+    font-size: clamp(12px, 1.45vw, 14px);
+    line-height: 1.4;
+  }
+  #intro .box button, #end .box button {
+    max-width: 100%;
+    padding: 9px 10px;
+    font-size: clamp(9px, 1vw, 11px);
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  /* Keep the game overlays inside the visible maze area. */
+  .soft { width: 82px; padding: 3px; font-size: 8px; }
+  .soft-portrait { width: 70px; height: 78px; }
+  .soft strong { font-size: 7px; }
+  .soft-label { font-size: 7px; }
+  .soft-bubble { right: 88px; top: 4px; max-width: min(38%, 140px); padding: 4px 5px; font-size: 8px; }
+  .live-feed { left: 4px; bottom: 4px; width: 125px; max-width: 30%; padding: 4px 5px; font-size: 8px; }
+  .live-feed b { font-size: 7px; }
+  .game-credit { right: 4px !important; bottom: 4px !important; gap: 3px !important; font-size: 7px; }
+  .game-credit img { width: 16px !important; height: 16px !important; max-width: 16px !important; max-height: 16px !important; flex-basis: 16px !important; }
+}
+
+@media (max-width: 420px) {
+  .stats span:nth-child(4) { display: none; }
+  .hud-note span:last-child { display: none; }
+  .soft { width: 62px; }
+  .soft-portrait { width: 52px; height: 58px; }
+  .soft-bubble { right: 68px; max-width: 40%; }
+  .live-feed { max-width: 34%; }
+}
+
 </style></head>
 <body><main class="game">
 <header class="top"><div class="brand"><img src="assets/logo_pixiedot.png" alt="PixieDot"><span>GOONERMAN</span></div><div class="stats"><span>LEVEL <b id="levelNumber">1/5</b></span><span>LIKES <b id="likes">00</b></span><span>RATING <b id="rating">100%</b></span><span>STATUS <b id="status">ON THE RUN</b></span></div></header>
