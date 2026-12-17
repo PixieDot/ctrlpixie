@@ -1441,3 +1441,229 @@ body {
 .community-form-actions{margin-top:8px}.community-feedback{min-height:1.4em;font-size:.85rem;font-weight:bold}
 
 .drawing-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}.drawing-tools label{display:flex;align-items:center;gap:5px;margin:0}.drawing-tools input[type=color]{width:38px;height:28px;padding:1px}.drawing-tools input[type=range]{width:90px}.community-form-panel canvas{display:block;width:100%;height:auto;aspect-ratio:600/340;background:#fff;border:2px solid #8a64b5;touch-action:none;cursor:crosshair}.community-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}.community-gallery article{padding:8px;background:#f5eefe;border:1px solid #a68bc5;color:#302344;min-width:0}.community-gallery img{width:100%;height:130px;object-fit:contain;background:#fff}.community-gallery p{font-size:.78rem;overflow-wrap:anywhere}
+
+
+
+/* PIXIEDOT MOBILE ONLY — ICONS AND ERROR 404 */
+@media screen and (max-width: 680px) {
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden !important;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+
+  .desktop {
+    position: relative !important;
+    width: 100vw !important;
+    height: 100svh !important;
+    min-height: 100svh !important;
+    max-height: 100svh !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    background-position: center center !important;
+  }
+
+  .desktop-header,
+  .pattern-layer,
+  .desktop-signature,
+  .taskbar {
+    display: none !important;
+  }
+
+  .desktop-icons {
+    position: absolute !important;
+    top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px 5px !important;
+    align-items: stretch !important;
+    z-index: 40 !important;
+  }
+
+  .desktop-icons::before {
+    display: none !important;
+  }
+
+  .desktop-icon {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 82px !important;
+    max-height: 88px !important;
+    padding: 4px 2px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    border: 1px solid rgba(75, 58, 112, .25) !important;
+    border-radius: 5px !important;
+    background: rgba(255, 247, 255, .30) !important;
+    color: #302544 !important;
+    font-size: clamp(9px, 2.5vw, 11px) !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    text-shadow: 1px 1px 0 #fff !important;
+  }
+
+  .desktop-icon .pixel-icon {
+    width: 45px !important;
+    height: 44px !important;
+    object-fit: contain !important;
+  }
+
+  .desktop-icon > span {
+    display: block !important;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* Only the welcome window is visible on the mobile start screen. */
+  .window:not(.active) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .window.active {
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  #welcome-window {
+    position: absolute !important;
+    top: clamp(205px, 28svh, 245px) !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100svh - 220px) !important;
+    z-index: 60 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  #welcome-window .window-titlebar {
+    display: none !important;
+  }
+
+  #welcome-window .window-content {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 18px 12px !important;
+    overflow: hidden !important;
+    text-align: center !important;
+    background: linear-gradient(135deg, #fff, #e9e3ff) !important;
+  }
+
+  #welcome-window .welcome-sticker,
+  #welcome-window .window-label,
+  #welcome-window .welcome-subtitle,
+  #welcome-window .window-signature,
+  #welcome-window .welcome-bits {
+    display: none !important;
+  }
+
+  #welcome-window .welcome-content h1 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: 100%;
+    margin: 0 !important;
+    font-size: clamp(.9rem, 4vw, 1.12rem) !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+  }
+
+  /* Opened applications use the full mobile screen. */
+  .window.active:not(#welcome-window) {
+    position: fixed !important;
+    top: env(safe-area-inset-top, 0px) !important;
+    right: 0 !important;
+    bottom: env(safe-area-inset-bottom, 0px) !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    max-width: none !important;
+    margin: 0 !important;
+    z-index: 950 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .window.active:not(#welcome-window) > .window-titlebar {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+
+  .window.active:not(#welcome-window) > .window-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* The Drawing Desk remains available inside Dot Zone. */
+  .community-form-panel {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .community-form-panel input,
+  .community-form-panel textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .community-form-panel canvas {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 600 / 340;
+    touch-action: none;
+  }
+
+  .community-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* GOONERMAN opens as a full-screen application. */
+  #goonerman-window.active {
+    overflow: hidden !important;
+  }
+
+  #goonerman-window.active .game-content {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #goonerman-window.active iframe {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    border: 0 !important;
+  }
+}
+

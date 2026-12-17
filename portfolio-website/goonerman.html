@@ -250,6 +250,357 @@ canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;image
   .live-feed { max-width: 34%; }
 }
 
+
+
+/* GOONERMAN MOBILE — PORTRAIT TOUCH CONTROLS */
+.mobile-control-panel {
+  display: none;
+}
+
+@media screen and (max-width: 680px) and (orientation: portrait) {
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+
+  .game {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100svh;
+    min-height: 0;
+    max-height: 100svh;
+    overflow: hidden;
+    padding: 8px 8px max(8px, env(safe-area-inset-bottom, 0px));
+    gap: 6px;
+  }
+
+  .top {
+    order: 0;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 6px 8px;
+  }
+
+  .brand {
+    justify-content: center;
+    font-size: clamp(9px, 2.7vw, 12px);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    font-size: clamp(8px, 2.2vw, 10px);
+  }
+
+  .stats span {
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .stage {
+    order: 1;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 210px;
+    max-height: 42svh;
+  }
+
+  .stage canvas {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .hud-note {
+    display: none !important;
+  }
+
+  .mobile-control-panel {
+    order: 3;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    padding: 2px 0;
+  }
+
+  .mobile-control-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+  }
+
+  .mobile-control-caption {
+    color: var(--yellow);
+    font: 8px 'Press Start 2P';
+    line-height: 1.5;
+  }
+
+  .hand-picker {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+
+  .hand-choice {
+    min-height: 31px;
+    padding: 6px 8px;
+    border: 1px solid var(--pink);
+    background: #21112f;
+    color: #f8eaff;
+    font: 8px 'Press Start 2P';
+    box-shadow: 2px 2px 0 #5c1670;
+    touch-action: manipulation;
+  }
+
+  .hand-choice[aria-pressed="true"] {
+    background: var(--yellow);
+    color: #12091a;
+    border-color: #fff0a0;
+  }
+
+  .mobile-control-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 154px;
+    gap: 8px;
+  }
+
+  .mobile-dpad {
+    flex: 0 0 154px;
+    width: 154px;
+    height: 154px;
+    display: grid;
+    grid-template-columns: repeat(3, 42px);
+    grid-template-rows: repeat(3, 42px);
+    align-content: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 7px;
+    border: 2px solid #f46cd6;
+    border-radius: 50%;
+    background: radial-gradient(circle, #351447 0%, #170d25 72%);
+    box-shadow: 0 0 13px #ed28c755, inset 0 0 12px #ed28c733;
+    touch-action: none;
+  }
+
+  .mobile-direction {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+    border: 2px solid #ff9be8;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #ffe96b, #ffbd55);
+    color: #27112d;
+    font: 17px 'Press Start 2P';
+    box-shadow: 2px 3px 0 #9c1b91;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .mobile-direction:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #9c1b91;
+    background: #fff5a2;
+  }
+
+  .mobile-up { grid-area: 1 / 2; }
+  .mobile-left { grid-area: 2 / 1; }
+  .mobile-dpad-center {
+    grid-area: 2 / 2;
+    display: grid;
+    place-items: center;
+    border: 1px solid #a34aaf;
+    border-radius: 50%;
+    background: #24112f;
+    color: var(--pink);
+    font-size: 19px;
+  }
+  .mobile-right { grid-area: 2 / 3; }
+  .mobile-down { grid-area: 3 / 2; }
+
+  .mobile-control-hint {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    color: #d9bce9;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .mobile-control-hint strong {
+    color: var(--yellow);
+    font: 9px 'Press Start 2P';
+  }
+
+  .game.hand-left .mobile-dpad {
+    order: 0;
+    margin-right: auto;
+  }
+
+  .game.hand-left .mobile-control-hint {
+    order: 2;
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .game.hand-right .mobile-control-hint {
+    order: 0;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .game.hand-right .mobile-dpad {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .controls {
+    order: 4;
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    min-height: 30px;
+    padding: 0;
+  }
+
+  .controls span,
+  .controls button[data-dir] {
+    display: none !important;
+  }
+
+  #musicToggle {
+    display: inline-block;
+    min-height: 30px;
+    padding: 7px 13px;
+    font-size: 8px;
+  }
+
+  .soft {
+    top: 5px;
+    right: 5px;
+    width: 72px !important;
+    padding: 3px !important;
+    font-size: 7px;
+  }
+
+  .soft-portrait {
+    width: 54px !important;
+    height: 60px !important;
+  }
+
+  .soft strong {
+    font-size: 7px;
+  }
+
+  .soft-label {
+    font-size: 7px;
+  }
+
+  .soft-bubble {
+    top: 5px;
+    left: 5px;
+    right: 82px;
+    max-width: none;
+    padding: 5px;
+    font-size: 8px;
+  }
+
+  .live-feed {
+    left: 5px;
+    bottom: 5px;
+    width: 135px;
+    max-width: 38%;
+    padding: 4px 5px;
+    font-size: 8px;
+  }
+
+  .live-feed b {
+    font-size: 7px;
+  }
+
+  .game-credit {
+    display: none !important;
+  }
+
+  .stage .overlay {
+    padding: 7px;
+    overflow-y: auto;
+  }
+
+  .stage .overlay .box {
+    width: 100%;
+    max-width: 390px;
+    max-height: calc(100% - 8px);
+    overflow-y: auto;
+    padding: 10px;
+  }
+
+  #disclaimer .box h2 {
+    font-size: clamp(10px, 2.5vw, 13px);
+  }
+
+  #disclaimer .box p {
+    font-size: clamp(11px, 2.8vw, 13px);
+  }
+
+  #intro .box h2,
+  #end .box h2 {
+    font-size: clamp(13px, 3.4vw, 17px);
+  }
+
+  #intro .box p,
+  #end .box p {
+    font-size: clamp(12px, 3vw, 14px);
+  }
+}
+
+@media screen and (max-width: 380px) and (orientation: portrait) {
+  .mobile-dpad {
+    flex-basis: 146px;
+    width: 146px;
+    height: 146px;
+    grid-template-columns: repeat(3, 40px);
+    grid-template-rows: repeat(3, 40px);
+    gap: 3px;
+  }
+
+  .mobile-direction {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .mobile-control-bottom {
+    min-height: 146px;
+  }
+}
+
 </style></head>
 <body><main class="game">
 <header class="top"><div class="brand"><img src="assets/logo_pixiedot.png" alt="PixieDot"><span>GOONERMAN</span></div><div class="stats"><span>LEVEL <b id="levelNumber">1/5</b></span><span>LIKES <b id="likes">00</b></span><span>RATING <b id="rating">100%</b></span><span>STATUS <b id="status">ON THE RUN</b></span></div></header>
@@ -270,6 +621,28 @@ canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;image
 </section>
 <div class="hud-note"><span>♥ = FOLLOWER / LIKE　　✦ = SECRET PASSAGE</span><span>ONE LIFE. ONE MAZE. NO MERCY.</span></div>
 <div class="controls"><button id="musicToggle" type="button" aria-pressed="true">MUSIC ON</button><span>MOVE</span><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+<div class="mobile-control-panel" id="mobile-control-panel" aria-label="Mobile game controls">
+  <div class="mobile-control-top">
+    <span class="mobile-control-caption">CHOOSE YOUR CONTROL HAND</span>
+    <div class="hand-picker" role="group" aria-label="Joystick position">
+      <button type="button" class="hand-choice" id="hand-left" aria-pressed="false">LEFT HAND</button>
+      <button type="button" class="hand-choice" id="hand-right" aria-pressed="true">RIGHT HAND</button>
+    </div>
+  </div>
+  <div class="mobile-control-bottom">
+    <div class="mobile-control-hint">
+      <strong>MOVE</strong>
+      <span>Tap a direction to move one step.</span>
+    </div>
+    <div class="mobile-dpad" role="group" aria-label="Four-direction joystick">
+      <button type="button" class="mobile-direction mobile-up" data-mobile-dir="up" aria-label="Move up">▲</button>
+      <button type="button" class="mobile-direction mobile-left" data-mobile-dir="left" aria-label="Move left">◀</button>
+      <span class="mobile-dpad-center" aria-hidden="true">✦</span>
+      <button type="button" class="mobile-direction mobile-right" data-mobile-dir="right" aria-label="Move right">▶</button>
+      <button type="button" class="mobile-direction mobile-down" data-mobile-dir="down" aria-label="Move down">▼</button>
+    </div>
+  </div>
+</div>
 </main>
 <script>
 (()=>{
@@ -546,6 +919,72 @@ window.addEventListener('message', event => {
     startMusic();
   }
 });
+
+/* MOBILE HAND SELECTION AND TOUCH MOVEMENT */
+const mobileGame = document.querySelector('.game');
+const leftHandButton = document.getElementById('hand-left');
+const rightHandButton = document.getElementById('hand-right');
+
+function setMobileControlHand(hand) {
+  const selectedHand = hand === 'left' ? 'left' : 'right';
+
+  if (mobileGame) {
+    mobileGame.classList.toggle('hand-left', selectedHand === 'left');
+    mobileGame.classList.toggle('hand-right', selectedHand === 'right');
+  }
+
+  if (leftHandButton) {
+    leftHandButton.setAttribute('aria-pressed', String(selectedHand === 'left'));
+  }
+
+  if (rightHandButton) {
+    rightHandButton.setAttribute('aria-pressed', String(selectedHand === 'right'));
+  }
+
+  try {
+    window.localStorage.setItem('pixiedot-goonerman-hand', selectedHand);
+  } catch (_) {
+    /* The game still works if browser storage is unavailable. */
+  }
+}
+
+let savedHand = 'right';
+try {
+  const storedHand = window.localStorage.getItem('pixiedot-goonerman-hand');
+  if (storedHand === 'left' || storedHand === 'right') {
+    savedHand = storedHand;
+  }
+} catch (_) {
+  /* Use the default hand if browser storage is unavailable. */
+}
+
+setMobileControlHand(savedHand);
+
+leftHandButton?.addEventListener('click', () => setMobileControlHand('left'));
+rightHandButton?.addEventListener('click', () => setMobileControlHand('right'));
+
+document.querySelectorAll('[data-mobile-dir]').forEach(button => {
+  const direction = button.dataset.mobileDir;
+
+  button.addEventListener('pointerdown', event => {
+    event.preventDefault();
+    move(direction);
+  }, { passive: false });
+
+  button.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      move(direction);
+    }
+  });
+});
+
+if (window.matchMedia('(max-width: 680px) and (orientation: portrait)').matches) {
+  const movementLabel = document.querySelector('#intro .box p b');
+  if (movementLabel) movementLabel.textContent = 'TOUCH PAD';
+}
+
+
 reset();
 })();
 </script></body></html>

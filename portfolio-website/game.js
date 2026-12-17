@@ -6,6 +6,17 @@
   if (!desktop || !taskbarApps) return;
 
   const windows = [...desktop.querySelectorAll('.window')];
+
+  /* PIXIEDOT MOBILE STARTUP — CLOSE EXTRA WINDOWS */
+  if (window.matchMedia('(max-width: 680px)').matches) {
+    windows.forEach(win => {
+      if (win.id !== 'welcome-window' && !win.hidden) {
+        win.hidden = true;
+        win.style.display = 'none';
+      }
+    });
+  }
+
   let zIndex = 100;
   let activeWindow = null;
   const taskbarHeight = () => document.querySelector('.taskbar')?.offsetHeight || 58;
