@@ -676,7 +676,7 @@ let map,portals;
 function loadLevel(index){levelIndex=index;const data=makeLevel(LEVELS[index].seed);map=data.map;portals=data.portals;collectibles=data.food;levelSpeed=LEVELS[index].speed;player={x:1,y:1,dir:'right',step:0};soft=null;softActive=false;softTick=0;prevDir=null;secretUsed=[];particles=[];lastLineStep=0;gameState='playing';$('levelNumber').textContent=(index+1)+'/5';$('levelKicker').textContent='LEVEL '+(index+1)+' / 5';$('introTitle').textContent=LEVELS[index].name;$('introText').textContent=LEVELS[index].intro;$('intro').hidden=true;$('end').hidden=true;updateHUD();draw();say('New level. Same little criminal.');feed('LIVE: LEVEL '+(index+1)+' — '+LEVELS[index].name);}
 
 const softSprite = new Image();
-softSprite.src = 'assets/soft-portrait.png';
+softSprite.src = 'assets/soft-map.png';
 
 let player,likes,rating,gameState,moveLock,soft,softActive,softTick,prevDir,secretUsed,collectibles,particles,audioCtx,lastLineStep=0,musicTimer=null,musicOn=true,musicStep=0,musicStartToken=0;musicWasPlayingBeforeHidden=false;
 const sprite=new Image();sprite.src='assets/goonerman-sprite.png';
@@ -880,7 +880,8 @@ function draw(){ctx.fillStyle='#080610';ctx.fillRect(0,0,canvas.width,canvas.hei
   const bob=Math.sin(softTick*0.35)*1.2;
   ctx.save();
   ctx.imageSmoothingEnabled=false;
-  ctx.drawImage(softSprite,sx-26,sy-58+bob,84,84);
+  ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(softSprite,sx-15.5,sy-52+bob,63,84);
   if(close||gameState==='over'){
    ctx.fillStyle='#e7c45c';
    ctx.font='bold 14px monospace';
